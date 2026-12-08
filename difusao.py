@@ -1,9 +1,11 @@
+import os
 import matplotlib.pyplot as plt
 import numpy as np
 
+
 # 1. Parâmetros físicos e geométricos
 L = 1.0  # Comprimento do domínio [m]
-alpha = 1e-4  # Difusividade térmica [m^2/s]
+alpha = 1e-3  # Difusividade térmica [m^2/s]
 t_final = 500.0  # Tempo total de simulação [s]
 
 T_esq = 100.0  # Temperatura fixa na borda esquerda [°C]
@@ -20,7 +22,7 @@ dt = r * (dx**2) / alpha
 nt = int(t_final / dt)
 
 # 3. Perfil de temperatura inicial T(x, 0)
-T = np.where(x < L / 2, T_esq, T_dir)
+T = np.full(nx, T_dir)
 T[0] = T_esq
 T[-1] = T_dir
 
@@ -49,7 +51,14 @@ for passo, perfil in historico.items():
 plt.title("Equação da Difusão 1D por Diferenças Finitas (Esquema Explícito)")
 plt.xlabel("Posição x [m]")
 plt.ylabel("Temperatura [°C]")
+plt.ylim(bottom = -0.01)
 plt.grid(True, linestyle="--", alpha=0.6)
 plt.legend()
 plt.tight_layout()
-plt.show()
+
+# Salva resultado em uma pasta
+pasta = "resultados"
+os.makedirs(pasta, exist_ok = True)
+caminho = os.path.join(pasta, "perfil_temperatura.png")
+plt.savefig(caminho, dpi = 300, bbox_inches = "tight")
+plt.close()
