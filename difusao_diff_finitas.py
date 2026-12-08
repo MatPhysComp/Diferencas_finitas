@@ -48,7 +48,7 @@ for passo, perfil in historico.items():
     tempo_atual = passo * dt
     plt.plot(x, perfil, linewidth=2, label=f"t = {tempo_atual:.1f} s")
 
-plt.title("Equação da Difusão 1D por Diferenças Finitas (Esquema Explícito)")
+plt.title("I luv diff finitas, bro")
 plt.xlabel("Posição x [m]")
 plt.ylabel("Temperatura [°C]")
 plt.ylim(bottom = -0.01)
